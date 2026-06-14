@@ -24,7 +24,7 @@ This package is to displaying the model data in a Detail table.
 
 Run the composer command:
 
-`composer require itstructure/laravel-detail-view "~1.0.7"`
+`composer require itstructure/laravel-detail-view "~1.0.8"`
 
 ### If you are testing this package from a local server directory
 

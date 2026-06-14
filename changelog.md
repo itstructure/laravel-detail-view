@@ -1,5 +1,8 @@
 ### CHANGE LOG:
 
+**1.0.8 June 14, 2026:**
+- Remove prefer source from scrutinizer.
+
 **1.0.7 June 14, 2026:**
 - Add support for Laravel 13.
 
