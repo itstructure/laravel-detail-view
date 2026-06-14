@@ -1,5 +1,8 @@
 ### CHANGE LOG:
 
+**1.0.7 June 14, 2026:**
+- Add support for Laravel 13.
+
 **1.0.6 March 1, 2025:**
 - Add support for Laravel 12.
 
