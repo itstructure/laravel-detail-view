@@ -14,6 +14,7 @@
 - Add GitHub Actions workflow to run tests and a tests badge to README.
 - Add `.gitattributes` to exclude tests and README screenshots from the package archive.
 - README: arrays and objects, escaping of formatters, Bootstrap 4 and 5 classes, a "Tests" section.
+- LICENSE: copyright years 2021-2026 (the first release was in 2021).
 
 **1.0.8 June 14, 2026:**
 - Remove prefer source from scrutinizer.
