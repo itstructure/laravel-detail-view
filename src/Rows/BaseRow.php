@@ -60,6 +60,7 @@ abstract class BaseRow
     }
 
     /**
+     * Value for an Eloquent model.
      * @param Model $model
      * @return mixed
      */
@@ -67,12 +68,43 @@ abstract class BaseRow
 
     /**
      * Render row attribute value.
-     * @param $model
+     * @param Model|array|object $model
      * @return mixed
      */
     public function render($model)
     {
-        return $this->formatTo($this->getValue($model));
+        return $this->formatTo($this->getRowValue($model));
+    }
+
+    /**
+     * Value for an Eloquent model, an array or an object.
+     * @param Model|array|object $model
+     * @throws Exception
+     * @return mixed
+     */
+    public function getRowValue($model)
+    {
+        if ($model instanceof Model) {
+            return $this->getValue($model);
+        }
+
+        if (is_array($model) || is_object($model)) {
+            return $this->getDataValue($model);
+        }
+
+        throw new Exception('The "model" option must be an Eloquent model, an array or an object.');
+    }
+
+    /**
+     * Value for an array or an object (not an Eloquent model).
+     * Override this method in a custom row class to show arrays and objects with it.
+     * @param array|object $data
+     * @throws Exception
+     * @return mixed
+     */
+    protected function getDataValue($data)
+    {
+        throw new Exception('The row class ' . static::class . ' supports only Eloquent models.');
     }
 
     /**
@@ -91,7 +123,7 @@ abstract class BaseRow
      */
     public function getLabel(): string
     {
-        return $this->label ?? ucfirst($this->attribute);
+        return $this->label ?? ucfirst((string)$this->attribute);
     }
 
     /**
@@ -126,9 +158,10 @@ abstract class BaseRow
             $this->format = new $class;
 
         } else if (is_array($this->format)) {
-            if (isset($this->format['class']) && class_exists($this->format['class'])) {
-                $this->setFormatter(new $this->format['class']($this->format));
+            if (!isset($this->format['class']) || !class_exists($this->format['class'])) {
+                throw new Exception('Incorrect formatter: set an existing class in the "class" key of the "format" array.');
             }
+            $this->setFormatter(new $this->format['class']($this->format));
 
         } else if (!is_object($this->format) || !($this->format instanceof Formatable)) {
             throw new Exception('Incorrect formatter.');

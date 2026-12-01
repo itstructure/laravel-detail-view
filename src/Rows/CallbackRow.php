@@ -18,4 +18,14 @@ class CallbackRow extends BaseRow
     {
         return call_user_func($this->value, $model) ?? '';
     }
+
+    /**
+     * The callback gets the same array or object, which is set in the "model" option.
+     * @param array|object $data
+     * @return mixed
+     */
+    protected function getDataValue($data)
+    {
+        return call_user_func($this->value, $data) ?? '';
+    }
 }

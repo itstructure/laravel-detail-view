@@ -1,5 +1,5 @@
 @php
-    /** @var Illuminate\Database\Eloquent\Model $model */
+    /** @var Illuminate\Database\Eloquent\Model|array|object $model */
     /** @var \Itstructure\DetailView\Rows\BaseRow[] $rowObjects */
 @endphp
 

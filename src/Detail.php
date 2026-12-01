@@ -19,7 +19,8 @@ class Detail
     use Configurable, Attributable;
 
     /**
-     * @var Model
+     * An Eloquent model, an array or an object.
+     * @var Model|array|object
      */
     protected $model;
 
@@ -83,6 +84,9 @@ class Detail
 
     protected function applyColumnsConfig(): void
     {
+        // The rows are built again on each render, so a second render does not duplicate them
+        $this->rowObjects = [];
+
         foreach ($this->rowFields as $key => $config) {
             if (is_string($config)) {
                 $this->fillRowObjects(new DefaultRow(['attribute' => $config]));
